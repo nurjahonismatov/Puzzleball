@@ -1,0 +1,6 @@
+{
+  "name": "Ball Sort",
+  "description": "A premium 2D glassmorphic Ball Sort color-sorting puzzle game built with pure HTML5, CSS3, and Vanilla ES6+ JavaScript.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

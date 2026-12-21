@@ -1,0 +1,33 @@
+{
+  "id": "/",
+  "name": "Ball Sort — Color Sorting Puzzle",
+  "short_name": "Ball Sort",
+  "description": "Sort vibrant glossy balls into glass tubes in a sleek offline-ready puzzle game with 100 levels, Endless mode, and Daily Challenges.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#f3d9ab",
+  "background_color": "#f3d9ab",
+  "categories": ["games", "puzzle"],
+  "icons": [
+    {
+      "src": "/assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

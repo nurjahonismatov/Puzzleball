@@ -1,0 +1,229 @@
+/* ==========================================================================
+   Ball Sort — Responsive Breakpoints (Phones, Tablets, Landscape, Desktop)
+   ========================================================================== */
+
+/* Large Desktop (1200px+) */
+@media (min-width: 1200px) {
+  .menu-layout {
+    gap: 34px;
+  }
+
+  .game-hud {
+    padding: 18px 28px 10px;
+  }
+
+  .game-controls {
+    gap: 14px;
+    padding: 12px 24px 22px;
+  }
+
+  .control-btn {
+    min-width: 88px;
+    min-height: 64px;
+    padding: 10px 18px;
+  }
+}
+
+/* Tablets & Small Laptops (<= 900px) */
+@media (max-width: 900px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile Portrait (<= 560px) */
+@media (max-width: 560px) {
+  .menu-layout {
+    gap: 22px;
+    padding: 58px 16px 20px;
+  }
+
+  .brand-emblem {
+    height: 64px;
+  }
+
+  .emblem-tube {
+    width: 24px;
+    height: 58px;
+  }
+
+  .emblem-ball {
+    width: 14px;
+    height: 14px;
+  }
+
+  .menu-actions {
+    max-width: 100%;
+    gap: 10px;
+  }
+
+  .menu-btn {
+    padding: 11px 12px;
+    gap: 9px;
+    min-height: 50px;
+  }
+
+  .menu-btn-label {
+    font-size: 0.88rem;
+  }
+
+  .page-header {
+    padding: 12px 14px 8px;
+  }
+
+  .screen-scroll {
+    padding: 12px 14px 28px;
+  }
+
+  .game-hud {
+    padding: 10px 12px 6px;
+    gap: 8px;
+  }
+
+  .game-hud-right {
+    gap: 6px;
+  }
+
+  .icon-btn {
+    width: 42px;
+    height: 42px;
+  }
+
+  .game-stats-strip {
+    font-size: 0.76rem;
+    gap: 7px;
+  }
+
+  .board-stage {
+    padding: 10px 10px 10px;
+  }
+
+  .game-controls {
+    gap: 8px;
+    padding: 8px 10px calc(12px + var(--safe-bottom));
+  }
+
+  .control-btn {
+    flex: 1;
+    min-width: 0;
+    min-height: 56px;
+    padding: 8px 6px;
+  }
+
+  .control-btn-label {
+    font-size: 0.72rem;
+  }
+
+  .levels-grid {
+    grid-template-columns: repeat(auto-fill, minmax(62px, 1fr));
+    gap: 8px;
+  }
+
+  .level-card {
+    min-height: 62px;
+    padding: 6px;
+  }
+
+  .daily-card {
+    padding: 22px 18px;
+  }
+
+  .daily-meta-row {
+    gap: 8px;
+  }
+
+  .modal-card {
+    padding: 24px 18px;
+  }
+}
+
+/* Very small phones (<= 360px) */
+@media (max-width: 360px) {
+  .brand-title {
+    font-size: 2.35rem;
+  }
+
+  .menu-btn {
+    padding: 10px;
+    gap: 7px;
+  }
+
+  .menu-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .control-btn-label {
+    font-size: 0.68rem;
+  }
+
+  .game-level-heading {
+    font-size: 1rem;
+  }
+}
+
+/* Short Landscape Viewports (phones rotated horizontally) */
+@media (max-height: 540px) and (orientation: landscape) {
+  .menu-layout {
+    gap: 14px;
+    padding: 16px 20px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+  }
+
+  .menu-hero {
+    gap: 8px;
+  }
+
+  .brand-emblem {
+    height: 50px;
+  }
+
+  .emblem-tube {
+    width: 20px;
+    height: 46px;
+  }
+
+  .emblem-ball {
+    width: 12px;
+    height: 12px;
+  }
+
+  .brand-title {
+    font-size: 2.2rem;
+  }
+
+  .menu-actions {
+    max-width: 380px;
+    gap: 8px;
+  }
+
+  .menu-primary-cta {
+    min-height: 46px;
+  }
+
+  .menu-btn {
+    min-height: 44px;
+    padding: 8px 12px;
+  }
+
+  .game-hud {
+    padding: 6px 14px 4px;
+  }
+
+  .board-stage {
+    padding: 4px 14px;
+  }
+
+  .game-controls {
+    padding: 4px 14px calc(8px + var(--safe-bottom));
+  }
+
+  .control-btn {
+    flex-direction: row;
+    min-height: 44px;
+    padding: 6px 14px;
+    gap: 8px;
+  }
+}

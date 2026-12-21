@@ -1,0 +1,139 @@
+/* ==========================================================================
+   Ball Sort — GPU-Composited Animations & Reduced Motion
+   ========================================================================== */
+
+@keyframes orbDrift1 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(4%, 6%, 0) scale(1.06); }
+}
+
+@keyframes orbDrift2 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-5%, -4%, 0) scale(1.08); }
+}
+
+@keyframes floatBob {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -6px, 0); }
+}
+
+@keyframes tubeShake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  18% { transform: translate3d(-6px, 0, 0); }
+  36% { transform: translate3d(6px, 0, 0); }
+  54% { transform: translate3d(-4px, 0, 0); }
+  72% { transform: translate3d(4px, 0, 0); }
+  90% { transform: translate3d(-2px, 0, 0); }
+}
+
+@keyframes ballLandBounce {
+  0% { transform: translate3d(0, -4px, 0) scale(1.04, 0.92); }
+  45% { transform: translate3d(0, 1px, 0) scale(0.96, 1.04); }
+  75% { transform: translate3d(0, -1px, 0) scale(1.01, 0.99); }
+  100% { transform: translate3d(0, 0, 0) scale(1, 1); }
+}
+
+@keyframes tubeCompletePulse {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.045, 0.985); }
+  75% { transform: scale(0.99, 1.015); }
+  100% { transform: scale(1); }
+}
+
+@keyframes hintGlowPulse {
+  0%, 100% { box-shadow: var(--tube-hint-glow); }
+  50% { box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.55), 0 18px 36px -6px rgba(251, 191, 36, 0.45); }
+}
+
+@keyframes starPopIn {
+  0% { transform: scale(0.25) rotate(-18deg); opacity: 0; }
+  65% { transform: scale(1.18) rotate(6deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes tubeAppear {
+  0% { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.92); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes emblemIdle {
+  0%, 100% { transform: translate3d(0, -6px, 0); }
+  50% { transform: translate3d(0, -11px, 0); }
+}
+
+.ambient-orb--1 {
+  animation: orbDrift1 22s ease-in-out infinite;
+}
+
+.ambient-orb--2 {
+  animation: orbDrift2 26s ease-in-out infinite;
+}
+
+.emblem-tube--mid {
+  animation: emblemIdle 4.2s ease-in-out infinite;
+}
+
+.tube-slot.is-invalid {
+  animation: tubeShake 340ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+.tube-slot.is-just-completed .tube {
+  animation: tubeCompletePulse 460ms var(--ease-out-expo);
+}
+
+.tube-slot.is-hint-from .tube,
+.tube-slot.is-hint-to .tube {
+  animation: hintGlowPulse 1.3s ease-in-out infinite;
+}
+
+.tube-slot.is-entering {
+  animation: tubeAppear 320ms var(--ease-out-expo) both;
+}
+
+.ball.is-landing {
+  animation: ballLandBounce 280ms var(--ease-out-expo);
+}
+
+.ball.is-bobbing {
+  animation: floatBob 1.35s ease-in-out infinite;
+}
+
+.victory-star.is-popping {
+  animation: starPopIn 460ms var(--ease-spring) both;
+}
+
+.victory-star.is-popping:nth-child(2) {
+  animation-delay: 110ms;
+}
+
+.victory-star.is-popping:nth-child(3) {
+  animation-delay: 220ms;
+}
+
+/* Honor system reduced-motion preference AND manual setting toggle */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .ambient-orb {
+    animation: none !important;
+  }
+}
+
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+[data-reduced-motion="true"] .ambient-orb {
+  animation: none !important;
+}
